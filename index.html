@@ -178,6 +178,17 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:2px;border
 .js .ph.rv{clip-path:inset(12% 0 0 0 round 22px);transition:transform .8s cubic-bezier(.2,.7,.2,1),clip-path 1s cubic-bezier(.2,.7,.2,1)}
 .js .ph.rv.in{clip-path:inset(0 0 0 0 round 22px)}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.hero{position:relative;overflow:hidden}
+.herobg{position:absolute;inset:0}
+.herobg img{width:100%;height:100%;object-fit:cover;opacity:.16;mix-blend-mode:luminosity}
+.hero .wrap{position:relative}
+.ph.sm{margin-top:22px;aspect-ratio:16/10}
+.ph.thumb{aspect-ratio:16/9;margin:-6px -6px 16px;border-radius:14px}
+.strip{overflow:hidden;background:var(--soft);padding:18px 0}
+.track{display:flex;gap:16px;width:max-content;animation:slide 45s linear infinite}
+.track img{height:clamp(150px,22vw,240px);aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:var(--line)}
+.strip:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
 .cta{position:relative;overflow:hidden}
 .ctabg{position:absolute;inset:0}
 .ctabg img{width:100%;height:100%;object-fit:cover;opacity:.22;mix-blend-mode:luminosity}
@@ -209,6 +220,7 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:2px;border
 </header>
 <main>
 <section class="hero band" id="quando">
+  <div class="herobg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1666214277730-e9c7e755e5a3?fm=jpg&q=60&w=1800&auto=format&fit=crop" alt="" fetchpriority="high" decoding="async" onerror="this.remove()"></div>
   <div class="wrap">
     <h1>No começo, o câncer de próstata não dá sinais. O exame dá.</h1>
     <p class="lead">É o tipo de câncer mais comum entre os homens no Brasil. Veja quando conversar com o médico, como são os exames e onde fazer pelo SUS.</p>
@@ -328,6 +340,7 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:2px;border
     <div class="rv">
       <h2>Percebeu algum destes sinais? Procure atendimento</h2>
       <p>No começo, a doença costuma ser silenciosa. Quando os sinais aparecem, são parecidos com os do aumento benigno da próstata, e só a consulta diferencia um do outro.</p>
+      <figure class="ph sm"><img src="https://images.unsplash.com/photo-1758691463582-11aea602cd4a?fm=jpg&q=70&w=1000&auto=format&fit=crop" alt="Médico sorridente de óculos com estetoscópio" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Na dúvida, a resposta certa é marcar a consulta.</figcaption></figure>
     </div>
     <ul class="signs">
       <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Demora para começar e terminar de urinar</li>
@@ -357,7 +370,10 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:2px;border
 <section class="band soft" id="risco">
   <div class="wrap">
     <h2 class="rv">Quem precisa ficar mais atento</h2>
-    <figure class="ph wide rv"><img src="https://images.unsplash.com/photo-1486218119243-13883505764c?fm=jpg&q=70&w=1600&auto=format&fit=crop" alt="Homem correndo numa estrada ao lado de um campo" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Atividade física e peso saudável estão entre os cuidados que dependem de você.</figcaption></figure>
+    <div class="duo">
+      <figure class="ph rv"><img src="https://images.unsplash.com/photo-1486218119243-13883505764c?fm=jpg&q=70&w=1100&auto=format&fit=crop" alt="Homem correndo numa estrada ao lado de um campo" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Mexer o corpo ajuda a manter o peso saudável.</figcaption></figure>
+      <figure class="ph rv"><img src="https://images.unsplash.com/photo-1490818387583-1baba5e638af?fm=jpg&q=70&w=1100&auto=format&fit=crop" alt="Variedade de frutas fatiadas" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Frutas, verduras e grãos integrais no prato.</figcaption></figure>
+    </div>
     <div class="two">
       <article class="card rv"><h3>O que aumenta o risco</h3><ul class="dots"><li><b>Idade:</b> é o principal fator.</li><li><b>Família:</b> pai ou irmão que teve câncer de próstata.</li><li><b>Cor da pele:</b> homens negros têm risco maior.</li><li><b>Hábitos:</b> obesidade, cigarro e sedentarismo.</li></ul></article>
       <article class="card rv"><h3>O que está nas suas mãos</h3><ul class="checks"><li>Manter o peso saudável</li><li>Fazer atividade física</li><li>Não fumar e evitar bebida alcoólica</li><li>Comer frutas, verduras, legumes e grãos integrais</li><li>Ir ao médico mesmo se sentindo bem</li></ul></article>
@@ -369,10 +385,21 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:2px;border
   <div class="wrap">
     <h2 class="rv">Onde fazer: comece pela UBS do seu bairro</h2>
     <div class="three">
-      <article class="card rv"><h3>Pelo SUS</h3><p>Vá à Unidade Básica de Saúde com documento com foto e cartão do SUS ou CPF. O médico avalia e, se precisar, encaminha para exames e para o urologista.</p></article>
-      <article class="card rv"><h3>Com plano de saúde</h3><p>Marque uma consulta com um urologista e leve suas dúvidas anotadas.</p></article>
-      <article class="card rv"><h3>Ficou com dúvida?</h3><p>Ligue para o Disque Saúde, no número 136. A ligação é gratuita.</p></article>
+      <article class="card rv"><figure class="ph thumb"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?fm=jpg&q=70&w=800&auto=format&fit=crop" alt="Profissional de saúde sorridente com estetoscópio" loading="lazy" decoding="async" onerror="this.remove()"></figure><h3>Pelo SUS</h3><p>Vá à Unidade Básica de Saúde com documento com foto e cartão do SUS ou CPF. O médico avalia e, se precisar, encaminha para exames e para o urologista.</p></article>
+      <article class="card rv"><figure class="ph thumb"><img src="https://images.unsplash.com/photo-1666214278797-b2cc1b12be76?fm=jpg&q=70&w=800&auto=format&fit=crop" alt="Médico conversando com um paciente" loading="lazy" decoding="async" onerror="this.remove()"></figure><h3>Com plano de saúde</h3><p>Marque uma consulta com um urologista e leve suas dúvidas anotadas.</p></article>
+      <article class="card rv"><figure class="ph thumb"><img src="https://images.unsplash.com/photo-1742696405936-fe5ef4f37b4b?fm=jpg&q=70&w=800&auto=format&fit=crop" alt="Avô segurando o neto no colo" loading="lazy" decoding="async" onerror="this.remove()"></figure><h3>Ficou com dúvida?</h3><p>Ligue para o Disque Saúde, no número 136. A ligação é gratuita.</p></article>
     </div>
+  </div>
+</section>
+
+<section class="strip" aria-label="Galeria de fotos">
+  <div class="track">
+    <img src="https://images.unsplash.com/photo-1758612897150-210b2a72b275?fm=jpg&q=60&w=700&auto=format&fit=crop" alt="Avô e neto lendo um livro juntos" loading="lazy" decoding="async" onerror="this.remove()">
+    <img src="https://images.unsplash.com/photo-1758691462863-9e1b8a863140?fm=jpg&q=60&w=700&auto=format&fit=crop" alt="Médico atendendo um paciente no consultório" loading="lazy" decoding="async" onerror="this.remove()">
+    <img src="https://images.unsplash.com/photo-1523820843652-f6b30d535239?fm=jpg&q=60&w=700&auto=format&fit=crop" alt="Pai e filho na beira do mar" loading="lazy" decoding="async" onerror="this.remove()">
+    <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?fm=jpg&q=60&w=700&auto=format&fit=crop" alt="Verduras e legumes frescos" loading="lazy" decoding="async" onerror="this.remove()">
+    <img src="https://images.unsplash.com/photo-1637059824899-a441006a6875?fm=jpg&q=60&w=700&auto=format&fit=crop" alt="Médico com estetoscópio e braços cruzados" loading="lazy" decoding="async" onerror="this.remove()">
+    <img src="https://images.unsplash.com/photo-1758922769578-68c5ba000d87?fm=jpg&q=60&w=700&auto=format&fit=crop" alt="Homem correndo numa pista ao nascer do sol" loading="lazy" decoding="async" onerror="this.remove()">
   </div>
 </section>
 
@@ -569,6 +596,17 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:2px;border
     cards[0].querySelector('button').focus();
   });
   score();
+
+  // photo strip: duplicate the photos so the loop is seamless
+  const track = $('.track');
+  if (track) {
+    track.querySelectorAll('img').forEach((img) => {
+      const c = img.cloneNode(true);
+      c.alt = '';
+      c.setAttribute('aria-hidden', 'true');
+      track.appendChild(c);
+    });
+  }
 
   // WhatsApp share text
   const msg = 'Novembro Azul: a partir dos 50 anos (ou dos 45, para homens negros ou com pai ou irmão que teve câncer de próstata), converse com um médico sobre o exame de próstata. Pelo SUS, comece pela UBS do seu bairro.';
